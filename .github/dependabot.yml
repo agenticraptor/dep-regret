@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # dep-regret has no Go module dependencies, so Dependabot here just keeps the
+  # GitHub Actions used by CI/release up to date.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci

@@ -1,0 +1,55 @@
+name: Knowledge-base entry
+description: Suggest a package that a standard-library or native feature now replaces
+labels: ["knowledge-base"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Knowledge-base entries are the most valuable contributions to dep-regret.
+        If you can, opening a PR that adds the entry to
+        `internal/knowledge/data/replacements.json` is even better — see
+        [CONTRIBUTING.md](../../CONTRIBUTING.md#adding-to-the-knowledge-base).
+  - type: input
+    id: package
+    attributes:
+      label: Package name
+      placeholder: "e.g. left-pad"
+    validations:
+      required: true
+  - type: dropdown
+    id: ecosystem
+    attributes:
+      label: Ecosystem
+      options: [npm, PyPI, Cargo, Go]
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Why is it regrettable?
+      options:
+        - "micro — a few lines of your own code replaces it"
+        - "has_stdlib — a standard-library / native feature does it"
+        - "deprecated — unmaintained or superseded"
+        - "heavyweight — large, often used for a fraction of its surface"
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: Replacement
+      placeholder: "e.g. String.prototype.padStart()"
+    validations:
+      required: true
+  - type: input
+    id: since
+    attributes:
+      label: Available since (optional)
+      placeholder: "e.g. ES2017, Python 3.9, Rust 1.80, Go 1.13"
+  - type: textarea
+    id: note
+    attributes:
+      label: A fair, accurate note
+      description: Be honest — if the package is sometimes justified, say so.
+    validations:
+      required: true
