@@ -4,7 +4,7 @@ project_name: dep-regret
 
 before:
   hooks:
-    - go mod tidy
+    - go mod download
 
 builds:
   - id: dep-regret

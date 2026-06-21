@@ -19,3 +19,6 @@ coverage.html
 # Local env
 .env
 .env.local
+
+# Shell scripts (keep the repo script-free)
+/*.sh
